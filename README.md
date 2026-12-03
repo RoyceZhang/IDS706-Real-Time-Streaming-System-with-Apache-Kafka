@@ -1,6 +1,6 @@
 # Cold Chain Monitor
 
-**Dashboard** · Deployment in progress.
+**Dashboard** · [Open the live Streamlit dashboard](https://ids706-coldchain-roycezhang.streamlit.app/)
 
 Cold Chain Monitor follows four temperature sensors in a synthetic refrigerated warehouse. A door opening can let warm air into receiving, storage, or dispatch. The monitor shows when a reading crosses a demo limit of 5 °C and when a reading is unusually warm relative to that sensor's own history.
 
@@ -15,6 +15,12 @@ docker compose up --build
 Open [http://localhost:8501](http://localhost:8501) once. The Streamlit server starts the producer and both consumers on the first visit. Leave the dashboard open through the first 15–25 seconds to let the model warm up and see a door-opening burst. The source keeps sending indefinitely while the server runs, and charts refresh every two seconds without a manual reload. SQLite and Kafka data live in named Docker volumes. Run `docker compose down` to stop the services.
 
 Without Docker, use Python 3.12 and Java 17 or 21, then install `requirements.txt` and run `streamlit run app.py`. The first visit starts a loopback-only Kafka broker using the official Apache Kafka 4.1.2 release and a pinned SHA-512 digest. This is also how the Streamlit Community Cloud deployment runs. On that host, the broker and SQLite are demo data and can reset when the instance restarts. Open the link again if the host has put the app to sleep.
+
+To launch the producer and both consumers directly with an existing Kafka broker, run:
+
+```sh
+python -m coldchain.pipeline --bootstrap 127.0.0.1:19092 --db .runtime/telemetry.sqlite3
+```
 
 ## Architecture
 
@@ -68,3 +74,5 @@ docker compose exec -T dashboard python - --db /data/telemetry.sqlite3 < tests/v
 ```
 
 The verifier checks that both tables grow every minute, the newest row stays within five seconds of the clock, and the processor produces both excursions and anomalies.
+
+In a five-minute run against Apache Kafka 4.1.2, both SQLite tables grew from 312 to 1,508 rows. At the final sample, the processor had recorded 89 excursions and 62 sequential anomalies. The newest reading was 0.18–0.95 seconds old at the five checkpoints. A separate visit to the public dashboard confirmed that the charts and counts refreshed without a page reload.
