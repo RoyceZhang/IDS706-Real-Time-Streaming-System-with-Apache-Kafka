@@ -1,0 +1,8 @@
+*
+!app.py
+!requirements.txt
+!coldchain
+!coldchain/**
+!.streamlit
+!.streamlit/config.toml
+**/__pycache__
