@@ -124,7 +124,7 @@ def show_live(runtime: LiveRuntime) -> None:
                 alt.Tooltip("door_open:Q", title="Door open (1 = yes)"),
             ],
         )
-        st.altair_chart((curve + limit).properties(height=235), use_container_width=True)
+        st.altair_chart((curve + limit).properties(height=235), width="stretch")
         st.caption("Dashed line marks the demo's 5 °C excursion threshold.")
 
     with excursions:
@@ -139,7 +139,7 @@ def show_live(runtime: LiveRuntime) -> None:
             color=zone_color(legend=False),
             tooltip=[alt.Tooltip("zone:N", title="Zone"), alt.Tooltip("count:Q", title="Readings")],
         )
-        st.altair_chart(bars.properties(height=235), use_container_width=True)
+        st.altair_chart(bars.properties(height=235), width="stretch")
 
     st.subheader("Unusual warming")
     scored = analysis.dropna(subset=["warming_score"])
@@ -154,7 +154,7 @@ def show_live(runtime: LiveRuntime) -> None:
         x=time_axis(), y="warming_score:Q",
         tooltip=[alt.Tooltip("zone:N", title="Zone"), *score_tip],
     )
-    st.altair_chart((curve + limit + points).properties(height=225), use_container_width=True)
+    st.altair_chart((curve + limit + points).properties(height=225), width="stretch")
     st.caption("A marker indicates a score ≥ 3 and a rise of at least 1.5 °C over the sensor's prior baseline.")
 
     st.subheader("Recent alerts")
@@ -171,7 +171,7 @@ def show_live(runtime: LiveRuntime) -> None:
         st.dataframe(
             display,
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
             column_config={
                 "observed_at": "Time (UTC)",
                 "zone": "Zone",
