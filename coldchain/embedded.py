@@ -53,7 +53,7 @@ def distribution(root: Path) -> Path:
 
 def start_broker(root: Path) -> subprocess.Popen:
     if not shutil.which("java"):
-        raise RuntimeError("Java 17 is required for the embedded Kafka broker.")
+        raise RuntimeError("Java 17 or later is required for the embedded Kafka broker.")
     root = root.resolve()
     root.mkdir(parents=True, exist_ok=True)
     home = distribution(root)

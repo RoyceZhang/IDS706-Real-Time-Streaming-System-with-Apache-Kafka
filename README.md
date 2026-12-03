@@ -14,7 +14,7 @@ docker compose up --build
 
 Open [http://localhost:8501](http://localhost:8501) once. The Streamlit server starts the producer and both consumers on the first visit. Leave the dashboard open through the first 15–25 seconds to let the model warm up and see a door-opening burst. The source keeps sending indefinitely while the server runs, and charts refresh every two seconds without a manual reload. SQLite and Kafka data live in named Docker volumes. Run `docker compose down` to stop the services.
 
-Without Docker, use Python 3.12 and Java 17, then install `requirements.txt` and run `streamlit run app.py`. The first visit starts a loopback-only Kafka broker using the official Apache Kafka 4.1.2 release and a pinned SHA-512 digest. This is also how the Streamlit Community Cloud deployment runs. On that host, the broker and SQLite are demo data and can reset when the instance restarts. Open the link again if the host has put the app to sleep.
+Without Docker, use Python 3.12 and Java 17 or 21, then install `requirements.txt` and run `streamlit run app.py`. The first visit starts a loopback-only Kafka broker using the official Apache Kafka 4.1.2 release and a pinned SHA-512 digest. This is also how the Streamlit Community Cloud deployment runs. On that host, the broker and SQLite are demo data and can reset when the instance restarts. Open the link again if the host has put the app to sleep.
 
 ## Architecture
 
